@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Vantage Capital Trustee - Client Portal</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <style>
+        /* CSS Variables for Branding */
+        :root {
+            --brand-navy: #1a064e;         /* Header background from image */
+            --brand-copper: #c65a3b;       /* Logo color from image */
+            --accent-crimson: #9b2121;
+            --accent-crimson-dark: #5a1313;
+            --bg-secure-slate: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --warning-yellow: #facc15;
+            --success-green: #22c55e;
+            --white: #ffffff;
+            --border-light: #e2e8f0;
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        /* Base Styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-secure-slate);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0; /* Removed top padding to let header sit flush */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* NEW Header Style to match Email Image */
+        .main-header {
+            width: 100%;
+            background-color: var(--brand-navy);
+            padding: 45px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-crimson);
+            margin-bottom: 40px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .logo-text {
+            text-align: left;
+            line-height: 1.1;
+        }
+
+        .brand-name {
+            color: var(--white);
+            font-weight: 800;
+            font-size: 28px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .brand-subtext {
+            color: var(--white);
+            font-weight: 400;
+            font-size: 14px;
+            letter-spacing: 7px;
+            text-transform: uppercase;
+            opacity: 0.85;
+            margin-top: 2px;
+        }
+
+        /* Container & Cards */
+        .container {
+            max-width: 960px;
+            width: 90%;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px var(--shadow);
+            padding: 30px;
+            margin-bottom: 40px;
+            box-sizing: border-box;
+        }
+
+        .status-bar {
+            background-color: var(--warning-yellow);
+            color: var(--text-primary);
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 30px;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .client-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-light);
+            text-align: center;
+        }
+
+        .client-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--brand-navy);
+            border-bottom: 2px solid var(--border-light);
+            padding-bottom: 15px;
+        }
+
+        .client-info p {
+            margin: 12px 0;
+            font-size: 1.1em;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .balance-highlight {
+            font-weight: 700;
+            color: var(--success-green);
+            font-size: 1.3em;
+        }
+
+        /* Payment Grid */
+        .payment-gateway {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .payment-section {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid var(--border-light);
+            text-align: center;
+        }
+
+        .address-display {
+            background-color: var(--bg-secure-slate);
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid var(--border-light);
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 0.85em;
+            margin-bottom: 15px;
+        }
+
+        .copy-button {
+            background-color: var(--text-secondary);
+            color: var(--white);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* Confirm Button */
+        .submit-button {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background-color: var(--accent-crimson);
+            color: var(--white);
+            padding: 18px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1.2em;
+            transition: 0.3s;
+        }
+
+        .submit-button:hover {
+            background-color: var(--accent-crimson-dark);
+        }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <svg width="65" height="55" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+                <path d="M55,25 A20,20 0 1,0 55,55" fill="none" stroke="#c65a3b" stroke-width="6" stroke-linecap="round"/>
+                <path d="M25,15 L45,65 L65,15" fill="none" stroke="#c65a3b" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+            
+            <div class="logo-text">
+                <div class="brand-name">Vantage Capital</div>
+                <div class="brand-subtext">Trustee</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="status-bar" role="status">
+            Level 3 License Acquisition: PENDING
+        </div>
+
+        <section class="client-card">
+            <h2>Client Overview</h2>
+            <div class="client-info">
+                <p><strong>Name:</strong> <span>Evan M Emerson</span></p>
+                <p><strong>Username:</strong> <span>jeemerson</span></p>
+                <p><strong>Balance:</strong> <span class="balance-highlight">$44,143,058.17</span></p>
+                <p><strong>Ref ID:</strong> <span>VCT-L3-88492</span></p>
+            </div>
+        </section>
+
+        <section class="payment-gateway">
+            <div class="payment-section">
+                <h3>Bitcoin (BTC)</h3>
+                <img src="btc_qr.png" alt="BTC QR" width="150">
+                <div class="address-display" id="btc-address">bc1qlu6kvpzfj99ntyc0yzwwvm2g4xn2pnj64kqtyd</div>
+                <button class="copy-button" onclick="copyToClipboard('btc-address')">Copy Address</button>
+            </div>
+
+            <div class="payment-section">
+                <h3>Ethereum (ETH)</h3>
+                <img src="eth_qr.png" alt="ETH QR" width="150">
+                <div class="address-display" id="eth-address">0x8b7D843c6737c7e5Eb6e4EbD0119bB32A1684739</div>
+                <button class="copy-button" onclick="copyToClipboard('eth-address')">Copy Address</button>
+            </div>
+        </section>
+
+        <section class="verification-form">
+            <a href="https://vantagecapitaltrustee.net/?a=login" class="submit-button">CONFIRM PAYMENT & ACTIVATE LICENSE</a>
+        </section>
+    </main>
+
+    <footer>
+        <p><a href="agreement.html" style="color:var(--accent-crimson); text-decoration:none;">View License Purchase Agreement</a></p>
+        <span>256-Bit SSL Encrypted | Session: VCT-SECURE-8821</span>
+    </footer>
+
+    <script>
+        function copyToClipboard(id) {
+            const text = document.getElementById(id).innerText;
+        
